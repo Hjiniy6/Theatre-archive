@@ -3,8 +3,8 @@
     "source": "X @near_n_dear_",
     "owner": "히디니",
     "generated_at": "2026-12-29T15:52:07Z",
-    "review_count": 977,
-    "reply_count": 1563,
+    "review_count": 978,
+    "reply_count": 1568,
     "date_range": [
       "2016-01-24",
       "2026-12-24"
@@ -4619,6 +4619,58 @@
           "time": "2026-02-05T14:00:00Z",
           "url": "",
           "text": "가브리엘 댄버스 드디어 보다…",
+          "source": "manual"
+        }
+      ]
+    },
+    {
+      "id": "2019047257954451588",
+      "yymmdd": "260204",
+      "date": "2026-02-04",
+      "show": "슬립노모어",
+      "title": "슬립노모어",
+      "tags": [
+        "슬립노모어"
+      ],
+      "cast": "",
+      "cast_source": "",
+      "root_url": "https://x.com/Tospo13/status/2019047257954451588",
+      "root_text": "260204 슬립노모어",
+      "root_time": "2026-02-04T13:00:00Z",
+      "replies": [
+        {
+          "id": "local-260204-1",
+          "time": "2026-02-04T14:00:00Z",
+          "url": "",
+          "text": "오늘의 스픽이지 / 오늘의 풀튼 / 오늘의 헤카테",
+          "source": "manual"
+        },
+        {
+          "id": "local-260204-2",
+          "time": "2026-02-04T14:00:00Z",
+          "url": "",
+          "text": "스픽이지 원온원 너무너무 좋았다 진짜",
+          "source": "manual"
+        },
+        {
+          "id": "local-260204-3",
+          "time": "2026-02-04T14:00:00Z",
+          "url": "",
+          "text": "풀튼 팔로우도 너무 재밌었음",
+          "source": "manual"
+        },
+        {
+          "id": "local-260204-4",
+          "time": "2026-02-04T14:00:00Z",
+          "url": "",
+          "text": "헤카테 프리쇼 처음 봤는데 너무 멋있었다",
+          "source": "manual"
+        },
+        {
+          "id": "local-260204-5",
+          "time": "2026-02-04T14:00:00Z",
+          "url": "",
+          "text": "오늘 캐스팅 사진 (사진 1장)",
           "source": "manual"
         }
       ]
