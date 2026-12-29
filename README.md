@@ -9,7 +9,7 @@
 ## 구조
 
 ```
-index.html          정적 페이지 (검색·작품 필터·타래 펼침)
+index.html          정적 페이지 (검색·연도/작품 필터·타래 펼침)
 data/reviews.json   관극 후기 데이터
 ```
 
@@ -21,9 +21,9 @@ data/reviews.json   관극 후기 데이터
     "source": "X @near_n_dear_",
     "owner": "히디니",
     "generated_at": "2026-12-29T01:30:00Z",
-    "review_count": 72,
-    "reply_count": 379,
-    "date_range": ["2026-01-01", "2026-12-24"]
+    "review_count": 121,
+    "reply_count": 553,
+    "date_range": ["2025-01-08", "2026-12-24"]
   },
   "reviews": [
     {
