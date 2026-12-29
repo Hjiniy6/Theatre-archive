@@ -3,8 +3,8 @@
     "source": "X @near_n_dear_",
     "owner": "히디니",
     "generated_at": "2026-12-29T15:52:07Z",
-    "review_count": 951,
-    "reply_count": 1411,
+    "review_count": 952,
+    "reply_count": 1412,
     "date_range": [
       "2016-01-24",
       "2026-12-24"
@@ -14766,6 +14766,30 @@
       "root_text": "180107 밤 마츠코\n자둘자막총막",
       "root_time": "2018-01-07T10:13:55Z",
       "replies": []
+    },
+    {
+      "id": "local-180106",
+      "yymmdd": "180106",
+      "date": "2018-01-06",
+      "show": "혐오스런 마츠코의 일생",
+      "title": "밤 마츠코",
+      "tags": [
+        "혐오스런 마츠코의 일생"
+      ],
+      "cast": "",
+      "cast_source": "",
+      "root_url": "",
+      "root_text": "180106 밤 마츠코",
+      "root_time": "2018-01-06T13:00:00Z",
+      "replies": [
+        {
+          "id": "local-180106-1",
+          "time": "2018-01-06T14:00:00Z",
+          "url": "",
+          "text": "180106 밤 마츠코 이 신에서 늘류 손등에 눈물이 떨어져 있어서 류 손등에도 꽃잎이 떨어졌네 하고 생각했었다",
+          "source": "manual"
+        }
+      ]
     },
     {
       "id": "949233035131568128",
