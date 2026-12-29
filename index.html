@@ -20,6 +20,7 @@
     --radius:16px;
   }
   *{box-sizing:border-box}
+  [hidden]{display:none!important}
   html{-webkit-text-size-adjust:100%}
   body{
     margin:0;
@@ -90,6 +91,21 @@
     display:none;
   }
   .clear-btn.show{display:block}
+  .settings-btn{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;
+    border:1px solid var(--line);background:var(--card);color:var(--accent);
+    border-radius:999px;padding:10px 12px;font:inherit;font-size:12.5px;font-weight:800;
+    cursor:pointer;box-shadow:var(--shadow);white-space:nowrap;line-height:1.2;
+  }
+  .settings-btn:hover{border-color:#c9b8a2}
+  .pending-badge{
+    background:var(--accent);color:#fff;border-radius:999px;
+    font-size:10.5px;padding:1px 6px;font-weight:800;letter-spacing:-.01em;
+  }
+  @media(max-width:440px){
+    .settings-btn{padding:10px 10px;font-size:12px}
+    .settings-btn .settings-word{display:none}
+  }
   .chips{
     display:flex;gap:7px;overflow-x:auto;padding:12px 2px 6px;
     scrollbar-width:none;-webkit-overflow-scrolling:touch;
@@ -196,6 +212,7 @@
     background:#fffdf8;border:2.5px solid var(--accent-2);
   }
   .tl li.root::before{background:var(--accent);border-color:var(--accent)}
+  .tl li.manual::before{background:#fff3d6;border-color:#caa15a}
   .tl-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:3px}
   .tl-tag{
     font-size:10.5px;letter-spacing:.04em;font-weight:800;color:#fff;background:var(--accent);
@@ -213,6 +230,46 @@
     text-decoration:none;font-weight:700;
   }
   .tl-link:hover{text-decoration:underline}
+  .manual-badge{
+    font-size:10px;font-weight:800;color:#6b4b12;background:#f6e7c8;
+    border:1px solid #e6d1a4;border-radius:999px;padding:0 6px;letter-spacing:.01em;
+    line-height:1.6;
+  }
+  .tl-actions{margin-left:auto;display:inline-flex;gap:4px}
+  .mini-btn{
+    border:1px solid var(--line);background:#fff;color:#5c5248;border-radius:7px;
+    padding:1px 8px;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;line-height:1.6;
+  }
+  .mini-btn:hover{border-color:#c9b8a2;background:#fffaf2}
+  .mini-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .mini-btn.primary:hover{background:#7a2731}
+  .mini-btn.danger{color:#a8323d}
+  .edit-input{
+    display:block;width:100%;resize:vertical;min-height:64px;margin-top:2px;
+    border:1px solid #d9cbb6;border-radius:10px;padding:8px 10px;
+    font:inherit;font-size:14px;line-height:1.6;color:var(--ink);background:#fff;outline:none;
+  }
+  .edit-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(140,47,58,.12)}
+  .edit-actions{display:flex;gap:6px;margin-top:6px}
+  .composer{
+    margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);
+  }
+  .composer.shake{animation:shake .3s ease}
+  @keyframes shake{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+  .composer-input{
+    display:block;width:100%;resize:vertical;min-height:52px;
+    border:1px solid #d9cbb6;border-radius:12px;padding:10px 12px;
+    font:inherit;font-size:14px;line-height:1.55;color:var(--ink);background:#fff;
+    outline:none;
+  }
+  .composer-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(140,47,58,.12)}
+  .composer-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap}
+  .composer-hint{font-size:11.5px;color:var(--muted)}
+  .composer-add{
+    border:0;background:var(--accent);color:#fff;border-radius:10px;
+    padding:8px 18px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;
+  }
+  .composer-add:hover{background:#7a2731}
   .empty{text-align:center;color:var(--muted);padding:48px 10px;font-size:14px}
   .more-btn{
     display:block;width:100%;margin:14px 0 0;padding:12px 16px;
@@ -228,6 +285,67 @@
   }
   footer summary{cursor:pointer;font-weight:700;color:#5c5248}
   footer p{margin:8px 0;line-height:1.7}
+  .modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}
+  .modal-backdrop{position:absolute;inset:0;background:rgba(29,20,22,.55)}
+  .modal-panel{
+    position:relative;width:min(560px,100%);max-height:88vh;overflow-y:auto;
+    background:var(--card);border-radius:18px;border:1px solid var(--line);
+    box-shadow:0 24px 60px -20px rgba(20,12,8,.55);
+    -webkit-overflow-scrolling:touch;
+  }
+  .modal-head{
+    position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;
+    padding:15px 18px 12px;background:var(--card);border-bottom:1px solid var(--line);
+    border-radius:18px 18px 0 0;
+  }
+  .modal-head h2{margin:0;font-size:17px;font-family:"Noto Serif KR","Nanum Myeongjo",Georgia,serif}
+  .modal-close{
+    border:0;background:transparent;font-size:24px;line-height:1;color:var(--muted);
+    cursor:pointer;padding:2px 8px;border-radius:8px;
+  }
+  .modal-close:hover{background:#f0e9dc;color:var(--ink)}
+  .modal-body{padding:14px 18px 20px;display:flex;flex-direction:column;gap:18px}
+  .set-sec h3{margin:0 0 6px;font-size:14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .set-sec p{margin:6px 0;font-size:13px;color:#5c5248;line-height:1.6}
+  .set-sec code{background:#f0e9dc;border-radius:5px;padding:1px 5px;font-size:12px}
+  .tag-on,.tag-opt{font-size:10.5px;font-weight:800;border-radius:999px;padding:1px 7px}
+  .tag-on{background:#e6f0e2;color:#3d6b33}
+  .tag-opt{background:#efe8dc;color:var(--muted)}
+  .token-row{display:flex;gap:8px;margin-top:8px}
+  .text-input{
+    flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:9px 11px;
+    font:inherit;font-size:13px;background:#fff;color:var(--ink);outline:none;
+  }
+  .text-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(140,47,58,.12)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    border:1px solid var(--line);background:#fff;color:var(--ink);
+    border-radius:10px;padding:8px 12px;font:inherit;font-size:13px;font-weight:700;
+    cursor:pointer;white-space:nowrap;
+  }
+  .btn:hover{border-color:#c9b8a2;background:#fffaf2}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover{background:#7a2731}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .file-btn{margin:0}
+  .status-line{margin:6px 0 0;font-size:12px;color:var(--muted);min-height:1em;line-height:1.55}
+  .status-line.ok{color:#3d6b33}
+  .status-line.err{color:#a8323d}
+  .status-line.busy{color:#8a6a2f}
+  .pending-line{font-weight:700;color:var(--accent)!important}
+  .token-guide{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+  .token-guide summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--accent)}
+  .token-guide ol{margin:8px 0 4px;padding-left:20px;font-size:12.5px;color:#5c5248;line-height:1.7}
+  .guide-note{font-size:12px!important;color:var(--muted)!important}
+  body.modal-open{overflow:hidden}
+  .toast{
+    position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:200;
+    max-width:calc(100% - 32px);padding:10px 16px;border-radius:999px;
+    background:#1d1416;color:#fff8ec;font-size:13px;font-weight:700;
+    box-shadow:0 12px 30px -10px rgba(0,0,0,.5);text-align:center;
+  }
+  .toast.err{background:#8c2f3a}
   .fade-in{animation:fade .25s ease}
   @keyframes fade{from{opacity:.3;transform:translateY(2px)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -254,6 +372,10 @@
     <div class="search-row">
       <input id="search" class="search" type="search" placeholder="작품·배우·날짜·후기 내용 검색" autocomplete="off" aria-label="검색">
       <button id="clearBtn" class="clear-btn" type="button" aria-label="검색어 지우기">×</button>
+      <button id="settingsBtn" class="settings-btn" type="button" aria-label="저장 설정 열기">
+        <span aria-hidden="true">⚙</span> <span class="settings-word">저장 설정</span>
+        <span id="pendingBadge" class="pending-badge" hidden>미반영 0</span>
+      </button>
     </div>
     <div class="chips year-chips" id="yearChips" role="group" aria-label="연도 필터"></div>
     <div class="chips" id="chips" role="group" aria-label="작품 필터"></div>
@@ -266,20 +388,92 @@
 
 <footer>
   <details>
-    <summary>수집 안내</summary>
+    <summary>수집 안내 · 타래 직접 추가 안내</summary>
     <p>원문은 X(트위터) 공개 계정 <strong>@near_n_dear_</strong>의 관극 후기 타래입니다. 후기 첫 글이 <code>yymmdd</code>(예: 261224 → 2026.12.24) 여섯 자리 날짜로 시작하는 규칙을 기준으로 모았고, 각 첫 글 아래 달린 셀프 답글을 시간순으로 이어 붙였습니다.</p>
     <p>공개 검색(xsearch)으로 수집했으며, <strong>2016년 1월 1일 ~ 2026년 12월 29일</strong> 전체를 10일 날짜 배치(yymmdd 토큰)로 훑었습니다. 모두 <strong>928편</strong>이며, 2025~2026년 121편은 첫 글 + 셀프 답글 553건 + 확인된 회차의 캐스팅 107편을 포함합니다. 2016~2024년 807편은 후기 첫 글만 먼저 수록했고, 이어지는 답글 타래와 캐스팅은 아직 넣지 않았습니다(추가 예정). 후기가 확인되지 않은 구간은 공개 검색 결과 0건 구간입니다. 관극과 무관한 일상·여행 글과 RT, 해시태그 퇴근길 글은 제외했습니다.</p>
     <p>원문 텍스트는 각색하지 않고 그대로 보존했습니다. 모든 글의 원본은 각 타래의 “X에서 보기” 링크에서 확인할 수 있습니다.</p>
     <p>캐스팅은 회차(날짜·시간)가 확인되는 공식·공개 캐스팅 자료(캐스팅 시트, 공개 웹 캐스팅 기록)로 대조해 확인된 회차만 기록했고, 나머지 회차는 비워 두었습니다. 확인하지 않은 회차를 추측해 채우지는 않았습니다. 배우 이름으로 검색하면 해당 회차가 걸러집니다.</p>
+    <p>각 후기 카드를 펼치면 맨 아래 <strong>+ 타래 이어 쓰기</strong>로 새 답글을 직접 달 수 있습니다. 직접 단 답글에는 <code>직접 추가</code> 표시와 수정·삭제 버튼이 붙고, 원래 수집된 X 답글은 지워지지 않습니다. 기본은 이 브라우저에 자동 저장되고, 상단 <strong>저장 설정</strong>에서 GitHub 토큰을 연결하면 저장소의 <code>data/reviews.json</code>에 바로 반영하거나 JSON으로 백업·불러오기 할 수 있습니다.</p>
   </details>
 </footer>
+
+<div class="modal" id="settingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="modal-backdrop" data-close="1"></div>
+  <div class="modal-panel">
+    <div class="modal-head">
+      <h2 id="settingsTitle">저장 설정</h2>
+      <button type="button" class="modal-close" id="settingsClose" aria-label="닫기">×</button>
+    </div>
+    <div class="modal-body">
+      <section class="set-sec">
+        <h3>① 이 브라우저에 자동 저장 <span class="tag-on">기본</span></h3>
+        <p>추가·수정·삭제한 답글은 이 브라우저(<code>localStorage</code>)에 바로 저장돼 새로고침해도 남아 있어요. 다른 기기에서는 보이지 않아요.</p>
+        <p class="pending-line" id="pendingLine"></p>
+      </section>
+
+      <section class="set-sec">
+        <h3>② GitHub에 직접 저장 <span class="tag-opt">선택 · 기기 간 공유</span></h3>
+        <p>GitHub 토큰을 연결하면 변경할 때마다 <code>data/reviews.json</code>에 바로 커밋돼, 어느 기기에서 열어도 똑같이 보여요.</p>
+        <div class="token-row">
+          <input id="tokenInput" type="password" class="text-input" placeholder="github_pat_..." autocomplete="off" spellcheck="false" aria-label="GitHub Fine-grained 토큰">
+          <button type="button" class="btn primary" id="tokenSaveBtn">연결</button>
+        </div>
+        <p class="status-line" id="tokenStatus"></p>
+        <div class="btn-row">
+          <button type="button" class="btn" id="syncBtn">GitHub에 반영</button>
+          <button type="button" class="btn" id="tokenClearBtn">토큰 삭제</button>
+        </div>
+        <p class="status-line" id="syncStatus" role="status" aria-live="polite"></p>
+        <details class="token-guide">
+          <summary>GitHub 토큰 발급 방법</summary>
+          <ol>
+            <li>GitHub 오른쪽 위 프로필 → <b>Settings</b></li>
+            <li><b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b></li>
+            <li><b>Repository access</b> → <b>Only select repositories</b> → <code>Theatre-archive</code> 선택</li>
+            <li><b>Permissions</b> → <b>Repository permissions</b> → <b>Contents</b>를 <b>Read and write</b>로 설정</li>
+            <li>생성된 토큰(<code>github_pat_…</code>)을 위 칸에 붙여넣고 <b>연결</b></li>
+          </ol>
+          <p class="guide-note">토큰은 이 브라우저의 <code>localStorage</code>에만 저장되고, 저장소 코드나 다른 곳으로는 전송되지 않아요. 필요 없으면 <b>토큰 삭제</b>로 지우면 돼요.</p>
+        </details>
+      </section>
+
+      <section class="set-sec">
+        <h3>③ JSON 백업 / 불러오기 <span class="tag-opt">토큰 없이도 OK</span></h3>
+        <p>전체 <code>reviews.json</code>(직접 추가한 답글 포함)을 내려받거나, 내려받은 JSON을 불러와 합칠 수 있어요.</p>
+        <div class="btn-row">
+          <button type="button" class="btn" id="exportFullBtn">전체 reviews.json 다운로드</button>
+          <button type="button" class="btn" id="exportDeltaBtn">변경분만 다운로드</button>
+        </div>
+        <div class="btn-row">
+          <label class="btn file-btn" for="importFile">JSON 불러오기</label>
+          <input id="importFile" type="file" accept="application/json,.json" hidden>
+        </div>
+        <p class="status-line" id="ioStatus" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
 
 <script>
 (function(){
   'use strict';
-  var state = { open: new Set(), show: 'ALL', year: 'ALL', q: '', filtered: [], limit: 0 };
-  var reviews = [];
+  var OWNER = 'Hjiniy6', REPO = 'Theatre-archive', FILE_PATH = 'data/reviews.json', BRANCH = 'main';
+  var API_URL = 'https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents/' + FILE_PATH;
+  var LS_OVERLAY = 'theater-archive:overlay:v1';
+  var LS_TOKEN = 'theater-archive:gh-token:v1';
   var PAGE_SIZE = 60;
+
+  var state = { open: new Set(), show: 'ALL', year: 'ALL', q: '', filtered: [], limit: 0,
+                editing: null, editingDraft: '' };
+  var data = null;              // 서버에서 받은 원본 구조 { meta, reviews } (표시용으로 병합됨)
+  var reviews = [];             // 화면에 표시하는 reviews 배열
+  var overlay = { manual: {}, removed: {} };   // 이 브라우저에만 있는 변경분
+  var serverReplyIndex = {};    // reviewId -> { replyId: text } 서버 기준 스냅샷
+  var token = '';
+  var syncing = false, syncQueued = false;
+  var toastTimer = null;
 
   function $(id){ return document.getElementById(id); }
 
@@ -314,6 +508,198 @@
   }
 
   function countReplies(r){ return (r.replies && r.replies.length) || 0; }
+
+  function isManualReply(rep){
+    return !!rep && (rep.source === 'manual' || /^local-/.test(rep.id || ''));
+  }
+
+  function findReview(id){
+    for (var i=0;i<reviews.length;i++) if (reviews[i].id === id) return reviews[i];
+    return null;
+  }
+
+  function findReply(r, replyId){
+    if (!r || !r.replies) return null;
+    for (var i=0;i<r.replies.length;i++) if (r.replies[i].id === replyId) return r.replies[i];
+    return null;
+  }
+
+  function nowUtcIso(){
+    return new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
+  }
+
+  function showToast(text, isErr){
+    var t = $('toast');
+    if (!t) return;
+    t.textContent = text;
+    t.className = 'toast' + (isErr ? ' err' : '');
+    t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.hidden = true; }, isErr ? 4200 : 2400);
+  }
+
+  /* ---------- 로컬 저장(overlay) ---------- */
+
+  function loadOverlay(){
+    try{
+      var raw = localStorage.getItem(LS_OVERLAY);
+      if (raw){
+        var o = JSON.parse(raw);
+        if (o && typeof o === 'object'){
+          overlay.manual = (o.manual && typeof o.manual === 'object') ? o.manual : {};
+          overlay.removed = (o.removed && typeof o.removed === 'object') ? o.removed : {};
+        }
+      }
+    }catch(e){ overlay = { manual: {}, removed: {} }; }
+  }
+
+  function saveOverlay(){
+    try{ localStorage.setItem(LS_OVERLAY, JSON.stringify(overlay)); }catch(e){}
+  }
+
+  function loadToken(){
+    try{ token = localStorage.getItem(LS_TOKEN) || ''; }catch(e){ token = ''; }
+  }
+
+  function saveToken(v){
+    token = v || '';
+    try{
+      if (token) localStorage.setItem(LS_TOKEN, token);
+      else localStorage.removeItem(LS_TOKEN);
+    }catch(e){}
+    updateSyncUI();
+  }
+
+  function maskToken(t){
+    return t ? ('••••' + String(t).slice(-4)) : '';
+  }
+
+  function indexServerReplies(list){
+    var idx = {};
+    list.forEach(function(r){
+      var m = {};
+      (r.replies || []).forEach(function(rep){ if (rep && rep.id) m[rep.id] = rep.text; });
+      idx[r.id] = m;
+    });
+    return idx;
+  }
+
+  // 서버 스냅샷과 로컬 overlay의 synced 상태를 맞춘다
+  function reconcileOverlay(){
+    var changed = false;
+    Object.keys(overlay.manual).forEach(function(rid){
+      var arr = overlay.manual[rid];
+      if (!Array.isArray(arr)){ delete overlay.manual[rid]; changed = true; return; }
+      var idx = serverReplyIndex[rid] || {};
+      arr.forEach(function(m){
+        var has = Object.prototype.hasOwnProperty.call(idx, m.id);
+        var same = has && idx[m.id] === m.text;
+        if (m.synced !== same){ m.synced = same; changed = true; }
+      });
+      if (!arr.length){ delete overlay.manual[rid]; changed = true; }
+    });
+    Object.keys(overlay.removed).forEach(function(rid){
+      var arr = overlay.removed[rid];
+      if (!Array.isArray(arr)){ delete overlay.removed[rid]; changed = true; return; }
+      var idx = serverReplyIndex[rid] || {};
+      var keep = arr.filter(function(t){
+        var id = (typeof t === 'string') ? t : t.id;
+        return Object.prototype.hasOwnProperty.call(idx, id);   // 서버에 아직 있으면 삭제 표시 유지
+      });
+      if (keep.length !== arr.length){ changed = true; }
+      if (!keep.length){ delete overlay.removed[rid]; changed = true; }
+      else overlay.removed[rid] = keep;
+    });
+    if (changed) saveOverlay();
+  }
+
+  // overlay를 화면용 reviews 배열에 적용
+  function applyOverlay(){
+    reviews.forEach(function(r){
+      var list = r.replies || (r.replies = []);
+      var man = overlay.manual[r.id] || [];
+      man.forEach(function(m){
+        var found = findReply(r, m.id);
+        if (found){
+          found.text = m.text;
+          found.source = 'manual';
+          if (m.time) found.time = m.time;
+        } else {
+          list.push({ id: m.id, time: m.time, url: m.url || '', text: m.text, source: 'manual' });
+        }
+      });
+      var rem = overlay.removed[r.id] || [];
+      if (rem.length){
+        var remIds = {};
+        rem.forEach(function(t){ remIds[typeof t === 'string' ? t : t.id] = true; });
+        for (var j=list.length-1;j>=0;j--){
+          if (remIds[list[j].id]) list.splice(j,1);
+        }
+      }
+    });
+  }
+
+  // overlay를 임의의 reviews 배열(서버 원본 등)에 병합하고 변경 건수를 돌려준다
+  function mergeOverlayInto(list){
+    var changed = 0;
+    var byId = {};
+    list.forEach(function(r){ byId[r.id] = r; });
+    Object.keys(overlay.manual).forEach(function(rid){
+      var r = byId[rid];
+      if (!r) return;
+      if (!r.replies) r.replies = [];
+      (overlay.manual[rid] || []).forEach(function(m){
+        var found = null;
+        for (var i=0;i<r.replies.length;i++) if (r.replies[i].id === m.id){ found = r.replies[i]; break; }
+        if (found){
+          if (found.text !== m.text || found.source !== 'manual'){
+            found.text = m.text; found.source = 'manual'; changed++;
+          }
+        } else {
+          r.replies.push({ id: m.id, time: m.time, url: m.url || '', text: m.text, source: 'manual' });
+          changed++;
+        }
+      });
+    });
+    Object.keys(overlay.removed).forEach(function(rid){
+      var r = byId[rid];
+      if (!r || !r.replies) return;
+      var remIds = {};
+      (overlay.removed[rid] || []).forEach(function(t){ remIds[typeof t === 'string' ? t : t.id] = true; });
+      for (var j=r.replies.length-1;j>=0;j--){
+        if (remIds[r.replies[j].id]){ r.replies.splice(j,1); changed++; }
+      }
+    });
+    return changed;
+  }
+
+  function pendingCount(){
+    var n = 0;
+    Object.keys(overlay.manual).forEach(function(rid){
+      (overlay.manual[rid] || []).forEach(function(m){ if (m.synced !== true) n++; });
+    });
+    Object.keys(overlay.removed).forEach(function(rid){
+      (overlay.removed[rid] || []).forEach(function(t){ if (t.synced !== true) n++; });
+    });
+    return n;
+  }
+
+  function updatePendingBadge(){
+    var n = pendingCount();
+    var b = $('pendingBadge');
+    if (b){
+      if (n > 0){ b.hidden = false; b.textContent = '미반영 ' + n; }
+      else { b.hidden = true; b.textContent = ''; }
+    }
+    var pl = $('pendingLine');
+    if (pl){
+      pl.textContent = n > 0
+        ? ('⏳ GitHub에 아직 반영되지 않은 변경 ' + n + '건 — 이 브라우저에만 저장돼 있어요.')
+        : '지금은 GitHub에 반영되지 않은 변경이 없어요.';
+    }
+  }
+
+  /* ---------- 통계 / 필터 / 목록 ---------- */
 
   function buildStats(){
     var total = reviews.length;
@@ -394,8 +780,9 @@
     var q = state.q.toLowerCase();
     var hay = [r.title, r.show, r.date, r.yymmdd, r.root_text, r.cast || ''].join('\n').toLowerCase();
     if (hay.indexOf(q) !== -1) return true;
-    for (var i=0;i<r.replies.length;i++){
-      if (r.replies[i].text.toLowerCase().indexOf(q) !== -1) return true;
+    var reps = r.replies || [];
+    for (var i=0;i<reps.length;i++){
+      if ((reps[i].text || '').toLowerCase().indexOf(q) !== -1) return true;
     }
     return false;
   }
@@ -405,6 +792,23 @@
     if (cls) e.className = cls;
     if (text != null) e.textContent = text;
     return e;
+  }
+
+  function buildComposer(r){
+    var form = makeEl('form','composer');
+    form.dataset.rid = r.id;
+    var ta = makeEl('textarea','composer-input');
+    ta.rows = 2;
+    ta.placeholder = '+ 타래 이어 쓰기 — 새 답글을 입력하세요';
+    ta.setAttribute('aria-label','새 답글 입력');
+    form.appendChild(ta);
+    var row = makeEl('div','composer-row');
+    row.appendChild(makeEl('span','composer-hint','Enter 추가 · Shift+Enter 줄바꿈 · 이 브라우저에 자동 저장'));
+    var btn = makeEl('button','composer-add','추가');
+    btn.type = 'submit';
+    row.appendChild(btn);
+    form.appendChild(row);
+    return form;
   }
 
   function buildThread(r){
@@ -423,13 +827,43 @@
     var ol = makeEl('ol','tl');
 
     function addItem(item, isRoot){
-      var li = makeEl('li', isRoot ? 'root' : 'reply');
+      var manual = !isRoot && isManualReply(item);
+      var editingThis = manual && state.editing && state.editing.rid === r.id && state.editing.replyId === item.id;
+      var li = makeEl('li', (isRoot ? 'root' : 'reply') + (manual ? ' manual' : ''));
       li.id = (isRoot ? 'r-' : 'reply-') + item.id;
+      li.dataset.rid = r.id;
+      li.dataset.replyId = item.id;
+
       var head = makeEl('div','tl-head');
       head.appendChild(makeEl('span','tl-tag', isRoot ? '첫 글' : '답글'));
       head.appendChild(makeEl('span','tl-time', fmtTime(item.time)));
+      if (manual){
+        head.appendChild(makeEl('span','manual-badge','직접 추가'));
+        if (!editingThis){
+          var actions = makeEl('span','tl-actions');
+          var eb = makeEl('button','mini-btn reply-edit','수정'); eb.type = 'button';
+          var db = makeEl('button','mini-btn danger reply-delete','삭제'); db.type = 'button';
+          actions.appendChild(eb); actions.appendChild(db);
+          head.appendChild(actions);
+        }
+      }
       li.appendChild(head);
-      li.appendChild(makeEl('p','tl-text', item.text));
+
+      if (editingThis){
+        var ta = makeEl('textarea','edit-input');
+        ta.rows = 3;
+        ta.value = state.editingDraft;
+        ta.setAttribute('aria-label','답글 수정');
+        li.appendChild(ta);
+        var act = makeEl('div','edit-actions');
+        var sb = makeEl('button','mini-btn primary reply-save','저장'); sb.type = 'button';
+        var xb = makeEl('button','mini-btn reply-cancel','취소'); xb.type = 'button';
+        act.appendChild(sb); act.appendChild(xb);
+        li.appendChild(act);
+      } else {
+        li.appendChild(makeEl('p','tl-text', item.text));
+      }
+
       var url = safeXUrl(item.url);
       if (url){
         var a = makeEl('a','tl-link','X에서 보기 ↗');
@@ -442,16 +876,17 @@
     addItem({ id: r.id, time: r.root_time, text: r.root_text, url: r.root_url }, true);
     (r.replies || []).forEach(function(rep){ addItem(rep, false); });
     box.appendChild(ol);
+    box.appendChild(buildComposer(r));
     return box;
   }
 
-  function applyFilters(){
+  function applyFilters(keepLimit){
     var filtered = reviews.filter(matches);
     filtered.sort(function(a,b){
       return (b.date.localeCompare(a.date)) || (b.root_time.localeCompare(a.root_time));
     });
     state.filtered = filtered;
-    state.limit = PAGE_SIZE;
+    if (!keepLimit || !state.limit) state.limit = PAGE_SIZE;
     // 해시로 열린 카드가 첫 페이지 밖에 있으면 그 위치까지 펼침
     for (var i = state.limit; i < filtered.length; i++){
       if (state.open.has(filtered[i].id)){ state.limit = i + 1; break; }
@@ -509,7 +944,484 @@
     } else {
       moreBtn.hidden = true;
     }
+
+    var ei = list.querySelector('.edit-input');
+    if (ei){
+      ei.focus();
+      try{ ei.setSelectionRange(ei.value.length, ei.value.length); }catch(e){}
+    }
   }
+
+  /* ---------- 추가 / 수정 / 삭제 ---------- */
+
+  function refreshAfterMutation(rid, newReplyId){
+    buildStats();
+    updatePendingBadge();
+    applyFilters(true);
+    if (newReplyId){
+      var el = document.getElementById('reply-' + newReplyId);
+      if (el && el.scrollIntoView) el.scrollIntoView({ behavior:'smooth', block:'nearest' });
+    }
+    updateSyncUI();
+    maybeAutoSync();
+  }
+
+  function addReply(rid, rawText){
+    var text = String(rawText || '').replace(/\r\n/g, '\n').trim();
+    if (!text) return false;
+    var r = findReview(rid);
+    if (!r) return false;
+    var now = new Date();
+    var id = 'local-' + now.getTime() + '-' + Math.random().toString(36).slice(2, 7);
+    var time = nowUtcIso();
+    var entry = { id: id, time: time, url: '', text: text, source: 'manual', synced: false };
+    if (!overlay.manual[rid]) overlay.manual[rid] = [];
+    overlay.manual[rid].push(entry);
+    if (!r.replies) r.replies = [];
+    r.replies.push({ id: id, time: time, url: '', text: text, source: 'manual' });
+    saveOverlay();
+    refreshAfterMutation(rid, id);
+    return true;
+  }
+
+  function startEdit(rid, replyId){
+    var r = findReview(rid);
+    if (!r) return;
+    var rep = findReply(r, replyId);
+    if (!rep || !isManualReply(rep)) return;
+    state.editing = { rid: rid, replyId: replyId };
+    state.editingDraft = rep.text;
+    render();
+  }
+
+  function cancelEdit(){
+    state.editing = null;
+    state.editingDraft = '';
+    render();
+  }
+
+  function saveEdit(rid, replyId, rawText){
+    var text = String(rawText || '').replace(/\r\n/g, '\n').trim();
+    if (!text){
+      showToast('내용을 입력해 주세요.', true);
+      var inp = $('list').querySelector('.edit-input');
+      if (inp) inp.focus();
+      return;
+    }
+    var r = findReview(rid);
+    if (!r) return;
+    var rep = findReply(r, replyId);
+    if (!rep || !isManualReply(rep)) return;
+    if (rep.text === text){ cancelEdit(); return; }
+
+    rep.text = text;
+    var man = overlay.manual[rid] || (overlay.manual[rid] = []);
+    var e = null;
+    for (var i=0;i<man.length;i++) if (man[i].id === replyId) e = man[i];
+    if (!e){
+      // 서버에서 불러온 '직접 추가' 답글을 처음 수정하는 경우
+      e = { id: rep.id, time: rep.time, url: rep.url || '', text: text, source: 'manual', synced: false };
+      man.push(e);
+    } else {
+      e.text = text;
+      e.synced = false;
+      if (!e.time) e.time = rep.time;
+    }
+    state.editing = null;
+    state.editingDraft = '';
+    saveOverlay();
+    refreshAfterMutation(rid);
+    showToast('답글을 수정했어요.');
+  }
+
+  function deleteReply(rid, replyId){
+    var r = findReview(rid);
+    if (!r) return;
+    var rep = findReply(r, replyId);
+    if (!rep || !isManualReply(rep)) return;
+    if (!window.confirm('이 직접 추가한 답글을 삭제할까요? 되돌릴 수 없어요.')) return;
+
+    r.replies = (r.replies || []).filter(function(x){ return x.id !== replyId; });
+    if (overlay.manual[rid]){
+      overlay.manual[rid] = overlay.manual[rid].filter(function(m){ return m.id !== replyId; });
+      if (!overlay.manual[rid].length) delete overlay.manual[rid];
+    }
+    var idx = serverReplyIndex[rid] || {};
+    if (Object.prototype.hasOwnProperty.call(idx, replyId)){
+      if (!overlay.removed[rid]) overlay.removed[rid] = [];
+      var exists = overlay.removed[rid].some(function(t){ return (typeof t === 'string' ? t : t.id) === replyId; });
+      if (!exists) overlay.removed[rid].push({ id: replyId, synced: false });
+    }
+    if (state.editing && state.editing.replyId === replyId){ state.editing = null; state.editingDraft = ''; }
+    saveOverlay();
+    refreshAfterMutation(rid);
+    showToast('답글을 삭제했어요.');
+  }
+
+  /* ---------- GitHub 직접 저장 ---------- */
+
+  function ghHeaders(){
+    return {
+      'Authorization': 'Bearer ' + token,
+      'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28'
+    };
+  }
+
+  function ghErrorMessage(status){
+    if (status === 401) return '토큰이 올바르지 않거나 만료됐어요 (401). 토큰을 다시 넣어 주세요.';
+    if (status === 403) return '권한이 없거나 호출 한도를 넘었어요 (403). 토큰의 Contents 권한을 "Read and write"로 확인해 주세요.';
+    if (status === 404) return '저장소나 파일을 찾지 못했어요 (404). 토큰의 Repository access에 Theatre-archive가 포함됐는지 확인해 주세요.';
+    if (status === 409) return '그사이 GitHub 파일이 바뀌어 충돌했어요 (409). 다시 시도해 주세요.';
+    if (status === 422) return 'GitHub가 요청을 거부했어요 (422). 파일 크기나 SHA를 확인해 주세요.';
+    return 'GitHub 저장에 실패했어요 (HTTP ' + status + ').';
+  }
+
+  function b64EncodeUnicode(str){
+    var bytes = new TextEncoder().encode(str);
+    var bin = '';
+    var chunk = 0x8000;
+    for (var i=0;i<bytes.length;i+=chunk){
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(bin);
+  }
+
+  function b64DecodeUnicode(b64){
+    var bin = atob(String(b64).replace(/\s/g, ''));
+    var bytes = new Uint8Array(bin.length);
+    for (var i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder('utf-8').decode(bytes);
+  }
+
+  function setTokenStatus(text, cls){
+    var el = $('tokenStatus');
+    if (!el) return;
+    el.textContent = text || '';
+    el.className = 'status-line' + (cls ? ' ' + cls : '');
+  }
+
+  function setSyncStatus(text, cls){
+    var el = $('syncStatus');
+    if (!el) return;
+    el.textContent = text || '';
+    el.className = 'status-line' + (cls ? ' ' + cls : '');
+  }
+
+  function setIoStatus(text, cls){
+    var el = $('ioStatus');
+    if (!el) return;
+    el.textContent = text || '';
+    el.className = 'status-line' + (cls ? ' ' + cls : '');
+  }
+
+  function updateSyncUI(){
+    var has = !!token;
+    if ($('syncBtn')) $('syncBtn').disabled = !has || syncing;
+    if ($('tokenClearBtn')) $('tokenClearBtn').disabled = !has;
+    if ($('tokenSaveBtn')) $('tokenSaveBtn').disabled = syncing;
+    if ($('syncBtn')) $('syncBtn').textContent = syncing ? 'GitHub에 반영 중…' : 'GitHub에 반영';
+    if ($('tokenStatus')){
+      if (has){
+        setTokenStatus('토큰 연결됨 (' + maskToken(token) + ') — 변경하면 자동으로 GitHub에 반영돼요.', 'ok');
+      } else {
+        setTokenStatus('아직 연결되지 않았어요. 토큰 없이도 이 브라우저에는 바로 저장돼요.', '');
+      }
+    }
+    if ($('tokenInput')) $('tokenInput').placeholder = has ? '새 토큰으로 바꾸려면 여기에 붙여넣기' : 'github_pat_...';
+  }
+
+  function verifyToken(){
+    if (!token) return;
+    setTokenStatus('연결 확인 중…', 'busy');
+    fetch(API_URL + '?ref=' + BRANCH, { headers: ghHeaders(), cache: 'no-store' })
+      .then(function(res){
+        if (res.ok) return res.json().then(function(j){ return { ok: true, sha: j.sha }; });
+        return { ok: false, status: res.status };
+      })
+      .then(function(r){
+        if (!token) return;
+        if (r.ok){
+          setTokenStatus('연결 확인됨 (' + maskToken(token) + ') — 저장소의 ' + FILE_PATH + '을(를) 읽을 수 있어요. 변경 시 자동 반영돼요.', 'ok');
+        } else {
+          setTokenStatus(ghErrorMessage(r.status), 'err');
+        }
+      })
+      .catch(function(){
+        setTokenStatus('네트워크 오류로 GitHub에 연결하지 못했어요.', 'err');
+      });
+  }
+
+  function markOverlaySynced(){
+    Object.keys(overlay.manual).forEach(function(rid){
+      (overlay.manual[rid] || []).forEach(function(m){ m.synced = true; });
+    });
+    overlay.removed = {};
+    saveOverlay();
+  }
+
+  function finishSync(){
+    syncing = false;
+    updateSyncUI();
+    updatePendingBadge();
+    if (syncQueued && pendingCount() > 0){
+      syncQueued = false;
+      syncToGitHub();
+    } else {
+      syncQueued = false;
+    }
+  }
+
+  function syncToGitHub(){
+    if (!token){
+      setSyncStatus('먼저 GitHub 토큰을 연결해 주세요.', 'err');
+      openSettings();
+      return;
+    }
+    if (syncing){ syncQueued = true; return; }
+    if (pendingCount() === 0){
+      setSyncStatus('GitHub에 반영할 변경이 없어요. 이미 최신 상태예요.', 'ok');
+      showToast('반영할 변경이 없어요.');
+      return;
+    }
+    syncing = true;
+    updateSyncUI();
+    setSyncStatus('GitHub에서 최신 reviews.json을 확인하는 중…', 'busy');
+    showToast('GitHub에 반영하는 중…');
+
+    var remoteData = null;
+    var sha = null;
+
+    fetch(API_URL + '?ref=' + BRANCH, { headers: ghHeaders(), cache: 'no-store' })
+      .then(function(res){
+        if (!res.ok) throw { status: res.status };
+        return res.json();
+      })
+      .then(function(meta){
+        if (!meta || !meta.sha) throw { code: 'NO_SHA' };
+        if (!meta.content) throw { code: 'NO_CONTENT' };
+        sha = meta.sha;
+        remoteData = JSON.parse(b64DecodeUnicode(meta.content));
+        if (Array.isArray(remoteData)) remoteData = { meta: {}, reviews: remoteData };
+        if (!remoteData.meta) remoteData.meta = {};
+        if (!Array.isArray(remoteData.reviews)) throw { code: 'BAD_JSON' };
+
+        var changed = mergeOverlayInto(remoteData.reviews);
+
+        var totalReplies = 0, totalReviews = 0;
+        remoteData.reviews.forEach(function(r){
+          totalReviews++;
+          if (Array.isArray(r.replies)) totalReplies += r.replies.length;
+        });
+        if (remoteData.meta.review_count !== totalReviews){ remoteData.meta.review_count = totalReviews; changed++; }
+        if (remoteData.meta.reply_count !== totalReplies){ remoteData.meta.reply_count = totalReplies; changed++; }
+
+        if (changed === 0){
+          markOverlaySynced();
+          serverReplyIndex = indexServerReplies(remoteData.reviews);
+          data = remoteData;
+          reviews = data.reviews;
+          buildStats();
+          applyFilters(true);
+          updatePendingBadge();
+          setSyncStatus('GitHub에 반영할 변경이 없어요. 이미 최신 상태예요.', 'ok');
+          showToast('반영할 변경이 없어요.');
+          return null;
+        }
+
+        var newJson = JSON.stringify(remoteData, null, 2);
+        var body = {
+          message: '🎭 관극 타래 수동 답글 반영 (' + pendingCount() + '건)',
+          content: b64EncodeUnicode(newJson),
+          sha: sha,
+          branch: BRANCH
+        };
+        setSyncStatus('GitHub에 커밋하는 중…', 'busy');
+        var headers = ghHeaders();
+        headers['Content-Type'] = 'application/json';
+        return fetch(API_URL, { method: 'PUT', headers: headers, body: JSON.stringify(body) })
+          .then(function(res){
+            if (!res.ok) throw { status: res.status };
+            return res.json();
+          })
+          .then(function(result){
+            serverReplyIndex = indexServerReplies(remoteData.reviews);
+            data = remoteData;
+            reviews = data.reviews;
+            markOverlaySynced();
+            buildStats();
+            buildYearChips();
+            buildChips();
+            applyFilters(true);
+            updatePendingBadge();
+            var cc = result && result.commit;
+            setSyncStatus('✅ GitHub 반영 완료! ' + (cc && cc.sha ? ('커밋 ' + String(cc.sha).slice(0, 7)) : '커밋 완료') + (cc && cc.html_url ? ' · ' + cc.html_url : ''), 'ok');
+            showToast('GitHub에 반영 완료!');
+          });
+      })
+      .catch(function(err){
+        if (err && err.status){
+          setSyncStatus(ghErrorMessage(err.status), 'err');
+          showToast(ghErrorMessage(err.status), true);
+        } else if (err && err.code === 'NO_CONTENT'){
+          setSyncStatus('reviews.json이 너무 커서(1MB 초과) API로 읽을 수 없어요. JSON 백업으로 직접 반영해 주세요.', 'err');
+          showToast('GitHub 반영 실패 — 파일이 너무 커요.', true);
+        } else if (err && (err.code === 'NO_SHA' || err.code === 'BAD_JSON')){
+          setSyncStatus('GitHub의 reviews.json 형식을 읽지 못했어요.', 'err');
+          showToast('GitHub 반영 실패 — 파일 형식을 확인해 주세요.', true);
+        } else {
+          setSyncStatus('네트워크 오류로 GitHub에 연결하지 못했어요. 다시 시도해 주세요.', 'err');
+          showToast('네트워크 오류로 반영하지 못했어요.', true);
+        }
+      })
+      .then(function(){ finishSync(); });
+  }
+
+  function maybeAutoSync(){
+    if (!token) return;
+    if (pendingCount() === 0) return;
+    if (syncing){ syncQueued = true; return; }
+    syncToGitHub();
+  }
+
+  /* ---------- JSON 백업 / 불러오기 ---------- */
+
+  function buildFullExport(){
+    var out = { meta: Object.assign({}, data && data.meta ? data.meta : {}), reviews: reviews };
+    var rc = 0;
+    reviews.forEach(function(r){ rc += countReplies(r); });
+    out.meta.review_count = reviews.length;
+    out.meta.reply_count = rc;
+    return out;
+  }
+
+  function buildDeltaExport(){
+    var rs = [];
+    var cnt = 0;
+    Object.keys(overlay.manual).forEach(function(rid){
+      var reps = (overlay.manual[rid] || []).map(function(m){
+        return { id: m.id, time: m.time, url: m.url || '', text: m.text, source: 'manual' };
+      });
+      cnt += reps.length;
+      var rem = (overlay.removed[rid] || []).map(function(t){ return typeof t === 'string' ? t : t.id; });
+      if (reps.length || rem.length){
+        var item = { id: rid, replies: reps };
+        if (rem.length) item.removed_reply_ids = rem;
+        rs.push(item);
+      }
+    });
+    return {
+      meta: {
+        exported_at: nowUtcIso(),
+        reply_count: cnt,
+        note: '이 브라우저에서 직접 추가·수정한 답글(변경분)만 담은 파일입니다. 아카이브의 [저장 설정 → JSON 불러오기]로 합칠 수 있어요.'
+      },
+      reviews: rs
+    };
+  }
+
+  function downloadJson(obj, filename){
+    var blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); if (a.parentNode) a.parentNode.removeChild(a); }, 1000);
+  }
+
+  function dateStamp(){
+    var d = new Date();
+    return d.getFullYear() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0');
+  }
+
+  function importJsonText(text){
+    var parsed;
+    try{ parsed = JSON.parse(text); }
+    catch(e){ setIoStatus('JSON 파일을 읽지 못했어요. 파일 형식을 확인해 주세요.', 'err'); return; }
+
+    var list = [];
+    if (Array.isArray(parsed)) list = parsed;
+    else if (parsed && Array.isArray(parsed.reviews)) list = parsed.reviews;
+    else { setIoStatus('reviews.json 형식이 아니에요.', 'err'); return; }
+
+    var added = 0, removed = 0, skipped = 0;
+    var byId = {};
+    reviews.forEach(function(r){ byId[r.id] = r; });
+
+    list.forEach(function(item){
+      if (!item || !item.id) return;
+      if (!byId[item.id]){ skipped++; return; }
+      var reps = Array.isArray(item.replies) ? item.replies : [];
+      reps.forEach(function(rep){
+        if (!rep || !rep.id || typeof rep.text !== 'string') return;
+        if (!isManualReply(rep)) return;            // 원본 X 답글은 건드리지 않음
+        var man = overlay.manual[item.id] || (overlay.manual[item.id] = []);
+        var found = null;
+        for (var i=0;i<man.length;i++) if (man[i].id === rep.id) found = man[i];
+        if (found){
+          if (found.text !== rep.text){ found.text = rep.text; found.synced = false; added++; }
+        } else {
+          man.push({
+            id: rep.id,
+            time: rep.time || nowUtcIso(),
+            url: rep.url || '',
+            text: rep.text,
+            source: 'manual',
+            synced: false
+          });
+          added++;
+        }
+      });
+      var rem = item.removed_reply_ids;
+      if (Array.isArray(rem) && rem.length){
+        var rm = overlay.removed[item.id] || (overlay.removed[item.id] = []);
+        rem.forEach(function(x){
+          var id = (typeof x === 'string') ? x : (x && x.id);
+          if (!id) return;
+          var exists = rm.some(function(t){ return (typeof t === 'string' ? t : t.id) === id; });
+          if (!exists){ rm.push({ id: id, synced: false }); removed++; }
+        });
+      }
+    });
+
+    if (!added && !removed){
+      setIoStatus('불러올 직접 추가 답글이 없거나 이미 반영된 내용이에요.', 'err');
+      return;
+    }
+
+    reconcileOverlay();
+    saveOverlay();
+    applyOverlay();
+    buildStats();
+    updatePendingBadge();
+    applyFilters(true);
+    updateSyncUI();
+    setIoStatus(added + '건의 직접 추가 답글' + (removed ? ' · 삭제 ' + removed + '건' : '') + '을 불러왔어요.' + (skipped ? ' (이 아카이브에 없는 후기 ' + skipped + '편은 건너뜀)' : ''), 'ok');
+    showToast(added + '건의 답글을 불러왔어요.');
+    maybeAutoSync();
+  }
+
+  /* ---------- 설정 모달 ---------- */
+
+  function openSettings(){
+    var m = $('settingsModal');
+    if (!m) return;
+    m.hidden = false;
+    document.body.classList.add('modal-open');
+    updatePendingBadge();
+    updateSyncUI();
+  }
+
+  function closeSettings(){
+    var m = $('settingsModal');
+    if (!m) return;
+    m.hidden = true;
+    document.body.classList.remove('modal-open');
+  }
+
+  /* ---------- 이벤트 ---------- */
 
   function setHash(id){
     if (id && history.replaceState){
@@ -552,22 +1464,149 @@
       buildChips();
       applyFilters();
     });
+
     $('list').addEventListener('click', function(ev){
       var h = ev.target.closest('.card-head');
-      if (!h) return;
-      toggleCard(h.dataset.open);
+      if (h){ toggleCard(h.dataset.open); return; }
+
+      var eb = ev.target.closest('.reply-edit');
+      if (eb){
+        var li = eb.closest('li[data-reply-id]');
+        if (li) startEdit(li.dataset.rid, li.dataset.replyId);
+        return;
+      }
+      var db = ev.target.closest('.reply-delete');
+      if (db){
+        var li2 = db.closest('li[data-reply-id]');
+        if (li2) deleteReply(li2.dataset.rid, li2.dataset.replyId);
+        return;
+      }
+      var sb = ev.target.closest('.reply-save');
+      if (sb){
+        var li3 = sb.closest('li[data-reply-id]');
+        if (li3){
+          var ta = li3.querySelector('.edit-input');
+          saveEdit(li3.dataset.rid, li3.dataset.replyId, ta ? ta.value : '');
+        }
+        return;
+      }
+      var cb = ev.target.closest('.reply-cancel');
+      if (cb){ cancelEdit(); return; }
     });
-    $('list').addEventListener('keydown', function(ev){
-      if (ev.key !== 'Enter' && ev.key !== ' ') return;
-      var h = ev.target.closest('.card-head');
-      if (!h) return;
+
+    $('list').addEventListener('submit', function(ev){
+      var form = ev.target.closest('.composer');
+      if (!form) return;
       ev.preventDefault();
-      toggleCard(h.dataset.open);
+      var ta = form.querySelector('.composer-input');
+      var ok = addReply(form.dataset.rid, ta ? ta.value : '');
+      if (!ok){
+        form.classList.add('shake');
+        setTimeout(function(){ form.classList.remove('shake'); }, 350);
+        if (ta) ta.focus();
+      }
+    });
+
+    $('list').addEventListener('input', function(ev){
+      if (ev.target && ev.target.classList && ev.target.classList.contains('edit-input')){
+        state.editingDraft = ev.target.value;
+      }
+    });
+
+    $('list').addEventListener('keydown', function(ev){
+      if (ev.key === 'Enter' || ev.key === ' '){
+        var h = ev.target.closest('.card-head');
+        if (h){ ev.preventDefault(); toggleCard(h.dataset.open); return; }
+      }
+      var t = ev.target;
+      if (t && t.classList && t.classList.contains('composer-input')){
+        if (ev.key === 'Enter' && !ev.shiftKey && !ev.isComposing && ev.keyCode !== 229){
+          ev.preventDefault();
+          var form = t.closest('.composer');
+          if (form){
+            var ok = addReply(form.dataset.rid, t.value);
+            if (!ok){
+              form.classList.add('shake');
+              setTimeout(function(){ form.classList.remove('shake'); }, 350);
+              t.focus();
+            }
+          }
+        }
+      }
+      if (t && t.classList && t.classList.contains('edit-input')){
+        if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey) && !ev.isComposing){
+          ev.preventDefault();
+          var li = t.closest('li[data-reply-id]');
+          if (li) saveEdit(li.dataset.rid, li.dataset.replyId, t.value);
+        } else if (ev.key === 'Escape'){
+          cancelEdit();
+        }
+      }
+    });
+
+    // 저장 설정
+    $('settingsBtn').addEventListener('click', openSettings);
+    $('settingsClose').addEventListener('click', closeSettings);
+    $('settingsModal').addEventListener('click', function(ev){
+      if (ev.target && ev.target.dataset && ev.target.dataset.close === '1') closeSettings();
+    });
+    document.addEventListener('keydown', function(ev){
+      if (ev.key === 'Escape' && !$('settingsModal').hidden) closeSettings();
+    });
+
+    $('tokenSaveBtn').addEventListener('click', function(){
+      var input = $('tokenInput');
+      var v = (input.value || '').trim();
+      if (!v){
+        setTokenStatus('토큰을 붙여넣어 주세요.', 'err');
+        input.focus();
+        return;
+      }
+      saveToken(v);
+      input.value = '';
+      setSyncStatus('', '');
+      verifyToken();
+      setIoStatus('', '');
+    });
+
+    $('tokenClearBtn').addEventListener('click', function(){
+      if (!token) return;
+      if (!window.confirm('이 브라우저에 저장된 GitHub 토큰을 삭제할까요?')) return;
+      saveToken('');
+      setTokenStatus('토큰을 삭제했어요. 이제 변경은 이 브라우저에만 저장돼요.', '');
+      setSyncStatus('', '');
+      showToast('저장된 토큰을 삭제했어요.');
+    });
+
+    $('syncBtn').addEventListener('click', function(){
+      syncQueued = false;
+      syncToGitHub();
+    });
+
+    $('exportFullBtn').addEventListener('click', function(){
+      downloadJson(buildFullExport(), 'reviews.json');
+      setIoStatus('전체 reviews.json을 내려받았어요. (총 ' + reviews.length + '편)', 'ok');
+    });
+    $('exportDeltaBtn').addEventListener('click', function(){
+      downloadJson(buildDeltaExport(), 'reviews-changes-' + dateStamp() + '.json');
+      setIoStatus('변경분(직접 추가한 답글만)을 내려받았어요.', 'ok');
+    });
+    $('importFile').addEventListener('change', function(){
+      var f = this.files && this.files[0];
+      if (!f) return;
+      var reader = new FileReader();
+      reader.onload = function(){
+        importJsonText(String(reader.result || ''));
+        $('importFile').value = '';
+      };
+      reader.onerror = function(){ setIoStatus('파일을 읽지 못했어요.', 'err'); };
+      reader.readAsText(f, 'utf-8');
     });
   }
 
   function toggleCard(id){
     if (state.open.has(id)) state.open.delete(id); else { state.open.add(id); setHash(id); }
+    if (state.editing && state.editing.rid === id){ state.editing = null; state.editingDraft = ''; }
     render();
     var card = document.getElementById('card-' + id);
     if (card && state.open.has(id)) card.scrollIntoView({ behavior:'smooth', block:'nearest' });
@@ -584,14 +1623,26 @@
 
   fetch('data/reviews.json', { cache: 'no-store' })
     .then(function(res){ if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
-    .then(function(data){
-      reviews = Array.isArray(data) ? data : (data.reviews || []);
+    .then(function(parsed){
+      data = Array.isArray(parsed) ? { meta: {}, reviews: parsed } : parsed;
+      reviews = data.reviews || [];
+
+      loadOverlay();
+      serverReplyIndex = indexServerReplies(reviews);
+      reconcileOverlay();
+      applyOverlay();
+      loadToken();
+
       buildStats();
       buildYearChips();
       buildChips();
       openFromHash();
       bind();
       applyFilters();
+      updatePendingBadge();
+      updateSyncUI();
+      if (token) verifyToken();
+
       if (location.hash) {
         var t = document.getElementById(location.hash.slice(1));
         if (t) setTimeout(function(){ t.scrollIntoView({ behavior:'smooth', block:'start' }); }, 60);

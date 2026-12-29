@@ -64,6 +64,22 @@ data/reviews.json   관극 후기 데이터
 - `cast_source`는 캐스팅 출처 구분입니다: `sheet`(캐스팅 시트) · `web`(공개 웹 캐스팅 기록) · `fixed`(출연자 고정) · `""`(미확인).
 - 화면 검색창은 작품·날짜·후기 내용과 함께 `cast`(배우 이름)도 검색합니다.
 
+## 직접 타래 이어 쓰기 (페이지에서 답글 추가)
+
+각 후기 카드를 펼치면 타임라인 맨 아래에 **`+ 타래 이어 쓰기`** 입력창이 있습니다. 내용을 쓰고 `추가`(또는 Enter, Shift+Enter는 줄바꿈)를 누르면 그 후기의 `replies` 맨 뒤에 새 답글이 붙습니다.
+
+- 새 답글 형식: `{ "id": "local-<timestamp>-<rand>", "time": "<UTC ISO>", "url": "", "text": "...", "source": "manual" }`
+- 직접 추가한 답글에는 `직접 추가` 배지와 `수정`·`삭제` 버튼이 붙습니다. 원래 수집된 X 답글은 수정·삭제 버튼이 없어 실수로 지워지지 않습니다.
+- 추가·수정·삭제는 답글 수 배지, 상단 통계, 검색 결과, 타임라인에 즉시 반영됩니다.
+
+### 저장 방식 3가지
+
+1. **브라우저 즉시 저장(기본)** — 이 브라우저의 `localStorage`(`theater-archive:overlay:v1`)에 후기 `id`별 변경분을 자동 저장합니다. 새로고침해도 같은 기기·브라우저에서 유지되며, 다른 기기에서는 보이지 않습니다.
+2. **GitHub 직접 저장(선택)** — 상단 `저장 설정`에서 GitHub Fine-grained Personal Access Token(`Theatre-archive` 저장소, Contents: Read and write)을 연결하면, 변경 시마다 GitHub REST API(`contents/data/reviews.json` GET → 최신 `sha`·JSON에 병합 → PUT)로 `replies`와 `meta.reply_count`를 갱신·커밋합니다. 토큰은 저장소가 아니라 그 브라우저의 `localStorage`(`theater-archive:gh-token:v1`)에만 저장되고, `토큰 삭제`로 지울 수 있습니다.
+3. **JSON 백업 / 불러오기** — `저장 설정`에서 전체 `reviews.json` 또는 변경분(직접 추가한 답글만)을 내려받고, 내려받은 JSON을 불러와 합칠 수 있습니다. GitHub에 아직 반영되지 않은 변경이 있으면 상단 `저장 설정` 버튼에 `미반영 N` 배지가 표시됩니다.
+
+> 기존 수집 데이터(928편)의 원문과 X 답글은 이 기능으로 변경되지 않습니다. 직접 추가한 답글만 `source: "manual"`로 구분됩니다.
+
 ## 새 후기 추가하기
 
 1. `data/reviews.json`의 `reviews` 배열에 새 객체를 추가합니다(기존 객체와 같은 필드, `cast`·`cast_source` 포함).
