@@ -148,6 +148,31 @@
     white-space:normal;
   }
   .open .card-snippet{display:none}
+  .card-cast{
+    margin:7px 0 0;font-size:12.5px;color:#6b5c4d;line-height:1.45;
+    display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;
+    white-space:normal;word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .open .card-cast{display:none}
+  .cast-box{
+    margin:0 0 14px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;
+    background:#fffaf0;
+  }
+  .cast-head{
+    display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+    font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;
+    color:var(--accent);margin-bottom:7px;
+  }
+  .cast-src{
+    font-size:10.5px;letter-spacing:0;text-transform:none;font-weight:600;
+    color:var(--muted);background:#efe8dc;border-radius:999px;padding:1px 7px;
+  }
+  .cast-list{display:flex;flex-wrap:wrap;gap:5px}
+  .cast-item{
+    font-size:12px;line-height:1.4;color:#4d4034;background:#f3ebdd;
+    border:1px solid #e6dac7;border-radius:7px;padding:2px 7px;
+    white-space:normal;word-break:keep-all;overflow-wrap:anywhere;
+  }
   .chev{
     display:inline-flex;align-items:center;gap:4px;
     margin-top:9px;font-size:12px;color:var(--accent);font-weight:700;
@@ -219,7 +244,7 @@
 <main>
   <section class="controls" aria-label="검색과 작품 필터">
     <div class="search-row">
-      <input id="search" class="search" type="search" placeholder="작품·날짜·후기 내용 검색" autocomplete="off" aria-label="검색">
+      <input id="search" class="search" type="search" placeholder="작품·배우·날짜·후기 내용 검색" autocomplete="off" aria-label="검색">
       <button id="clearBtn" class="clear-btn" type="button" aria-label="검색어 지우기">×</button>
     </div>
     <div class="chips year-chips" id="yearChips" role="group" aria-label="연도 필터"></div>
@@ -236,6 +261,7 @@
     <p>원문은 X(트위터) 공개 계정 <strong>@near_n_dear_</strong>의 관극 후기 타래입니다. 후기 첫 글이 <code>yymmdd</code>(예: 261224 → 2026.12.24) 여섯 자리 날짜로 시작하는 규칙을 기준으로 모았고, 각 첫 글 아래 달린 셀프 답글을 시간순으로 이어 붙였습니다.</p>
     <p>공개 검색(xsearch)으로 수집했으며, 검색 시점 기준 도달 가능한 범위는 <strong>2025년 1월 8일 ~ 2026년 12월 24일</strong>입니다. 2025년 1월 1일~12월 31일과 2026년 1월 1일~12월 29일 전체를 10일 날짜 배치로 훑었으며, 그중 후기가 확인되지 않은 구간(2025년 1월 23일~3월 14일, 4월 18일~5월 19일, 9월 27일~10월 22일, 11월 2일~11월 25일 / 2026년 1월 11일~3월 31일, 5월 1일~10일 등)은 공개 검색 결과 0건 구간입니다. 관극과 무관한 일상·여행 글과 RT는 제외했습니다.</p>
     <p>원문 텍스트는 각색하지 않고 그대로 보존했습니다. 모든 글의 원본은 각 타래의 “X에서 보기” 링크에서 확인할 수 있습니다.</p>
+    <p>캐스팅은 회차(날짜·시간)가 확인되는 공식·공개 캐스팅 자료(캐스팅 시트, 공개 웹 캐스팅 기록)로 대조해 확인된 회차만 기록했고, 나머지 회차는 비워 두었습니다. 확인하지 않은 회차를 추측해 채우지는 않았습니다. 배우 이름으로 검색하면 해당 회차가 걸러집니다.</p>
   </details>
 </footer>
 
@@ -352,7 +378,7 @@
     if (state.show !== 'ALL' && r.show !== state.show) return false;
     if (!state.q) return true;
     var q = state.q.toLowerCase();
-    var hay = [r.title, r.show, r.date, r.yymmdd, r.root_text].join('\n').toLowerCase();
+    var hay = [r.title, r.show, r.date, r.yymmdd, r.root_text, r.cast || ''].join('\n').toLowerCase();
     if (hay.indexOf(q) !== -1) return true;
     for (var i=0;i<r.replies.length;i++){
       if (r.replies[i].text.toLowerCase().indexOf(q) !== -1) return true;
@@ -369,6 +395,17 @@
 
   function buildThread(r){
     var box = makeEl('div','thread');
+    if (r.cast){
+      var cb = makeEl('div','cast-box');
+      var ch = makeEl('div','cast-head','캐스팅');
+      var srcLabel = { sheet: '캐스팅 시트', web: '공개 웹', fixed: '고정 출연' }[r.cast_source];
+      if (srcLabel) ch.appendChild(makeEl('span','cast-src', srcLabel));
+      cb.appendChild(ch);
+      var cl = makeEl('div','cast-list');
+      r.cast.split(' · ').forEach(function(part){ cl.appendChild(makeEl('span','cast-item', part)); });
+      cb.appendChild(cl);
+      box.appendChild(cb);
+    }
     var ol = makeEl('ol','tl');
 
     function addItem(item, isRoot){
@@ -430,6 +467,7 @@
 
       head.appendChild(makeEl('span','card-title', r.title));
       head.appendChild(makeEl('p','card-snippet', snippetOf(r)));
+      if (r.cast) head.appendChild(makeEl('p','card-cast', '🎭 ' + r.cast));
       head.appendChild(makeEl('span','chev', state.open.has(r.id) ? '타래 접기' : '타래 펼치기'));
 
       card.appendChild(head);
