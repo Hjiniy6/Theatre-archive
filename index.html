@@ -214,6 +214,14 @@
   }
   .tl-link:hover{text-decoration:underline}
   .empty{text-align:center;color:var(--muted);padding:48px 10px;font-size:14px}
+  .more-btn{
+    display:block;width:100%;margin:14px 0 0;padding:12px 16px;
+    border:1px solid var(--line);background:var(--card);border-radius:12px;
+    font:inherit;font-size:14px;font-weight:700;color:var(--accent);cursor:pointer;
+    box-shadow:var(--shadow);
+  }
+  .more-btn:hover{border-color:#c9b8a2}
+  .more-btn[hidden]{display:none}
   footer{max-width:860px;margin:0 auto;padding:0 16px 60px;color:var(--muted);font-size:12.5px}
   footer details{
     border-top:1px solid var(--line);padding-top:16px;
@@ -252,6 +260,7 @@
   </section>
   <p class="result-count" id="resultCount"></p>
   <section class="cards" id="list" aria-live="polite"></section>
+  <button class="more-btn" id="moreBtn" type="button" hidden>더 보기</button>
   <p class="empty" id="empty" hidden>조건에 맞는 관극 기록이 없습니다.</p>
 </main>
 
@@ -259,7 +268,7 @@
   <details>
     <summary>수집 안내</summary>
     <p>원문은 X(트위터) 공개 계정 <strong>@near_n_dear_</strong>의 관극 후기 타래입니다. 후기 첫 글이 <code>yymmdd</code>(예: 261224 → 2026.12.24) 여섯 자리 날짜로 시작하는 규칙을 기준으로 모았고, 각 첫 글 아래 달린 셀프 답글을 시간순으로 이어 붙였습니다.</p>
-    <p>공개 검색(xsearch)으로 수집했으며, 검색 시점 기준 도달 가능한 범위는 <strong>2025년 1월 8일 ~ 2026년 12월 24일</strong>입니다. 2025년 1월 1일~12월 31일과 2026년 1월 1일~12월 29일 전체를 10일 날짜 배치로 훑었으며, 그중 후기가 확인되지 않은 구간(2025년 1월 23일~3월 14일, 4월 18일~5월 19일, 9월 27일~10월 22일, 11월 2일~11월 25일 / 2026년 1월 11일~3월 31일, 5월 1일~10일 등)은 공개 검색 결과 0건 구간입니다. 관극과 무관한 일상·여행 글과 RT는 제외했습니다.</p>
+    <p>공개 검색(xsearch)으로 수집했으며, <strong>2016년 1월 1일 ~ 2026년 12월 29일</strong> 전체를 10일 날짜 배치(yymmdd 토큰)로 훑었습니다. 모두 <strong>928편</strong>이며, 2025~2026년 121편은 첫 글 + 셀프 답글 553건 + 확인된 회차의 캐스팅 107편을 포함합니다. 2016~2024년 807편은 후기 첫 글만 먼저 수록했고, 이어지는 답글 타래와 캐스팅은 아직 넣지 않았습니다(추가 예정). 후기가 확인되지 않은 구간은 공개 검색 결과 0건 구간입니다. 관극과 무관한 일상·여행 글과 RT, 해시태그 퇴근길 글은 제외했습니다.</p>
     <p>원문 텍스트는 각색하지 않고 그대로 보존했습니다. 모든 글의 원본은 각 타래의 “X에서 보기” 링크에서 확인할 수 있습니다.</p>
     <p>캐스팅은 회차(날짜·시간)가 확인되는 공식·공개 캐스팅 자료(캐스팅 시트, 공개 웹 캐스팅 기록)로 대조해 확인된 회차만 기록했고, 나머지 회차는 비워 두었습니다. 확인하지 않은 회차를 추측해 채우지는 않았습니다. 배우 이름으로 검색하면 해당 회차가 걸러집니다.</p>
   </details>
@@ -268,8 +277,9 @@
 <script>
 (function(){
   'use strict';
-  var state = { open: new Set(), show: 'ALL', year: 'ALL', q: '' };
+  var state = { open: new Set(), show: 'ALL', year: 'ALL', q: '', filtered: [], limit: 0 };
   var reviews = [];
+  var PAGE_SIZE = 60;
 
   function $(id){ return document.getElementById(id); }
 
@@ -351,8 +361,12 @@
 
   function buildChips(){
     var counts = {};
-    reviews.forEach(function(r){ counts[r.show] = (counts[r.show]||0)+1; });
+    function inYear(r){ return state.year === 'ALL' || (r.date||'').slice(0,4) === state.year; }
+    var yearTotal = 0;
+    reviews.forEach(function(r){ if (inYear(r)){ counts[r.show] = (counts[r.show]||0)+1; yearTotal++; } });
     var arr = Object.keys(counts).sort(function(a,b){ return counts[b]-counts[a] || a.localeCompare(b,'ko'); });
+    // 작품이 너무 많으면(80종 초과) 2편 이상인 작품만 칩으로 보여주고, 나머지는 검색으로 찾도록 함
+    if (arr.length > 80) arr = arr.filter(function(sh){ return counts[sh] >= 2; });
     var wrap = $('chips');
     wrap.textContent = '';
     function addChip(val, label, n){
@@ -369,7 +383,7 @@
       }
       wrap.appendChild(b);
     }
-    addChip('ALL', '전체', reviews.length);
+    addChip('ALL', '전체', yearTotal);
     arr.forEach(function(sh){ addChip(sh, sh, counts[sh]); });
   }
 
@@ -431,13 +445,25 @@
     return box;
   }
 
-  function render(){
-    var list = $('list');
-    list.textContent = '';
+  function applyFilters(){
     var filtered = reviews.filter(matches);
     filtered.sort(function(a,b){
       return (b.date.localeCompare(a.date)) || (b.root_time.localeCompare(a.root_time));
     });
+    state.filtered = filtered;
+    state.limit = PAGE_SIZE;
+    // 해시로 열린 카드가 첫 페이지 밖에 있으면 그 위치까지 펼침
+    for (var i = state.limit; i < filtered.length; i++){
+      if (state.open.has(filtered[i].id)){ state.limit = i + 1; break; }
+    }
+    render();
+  }
+
+  function render(){
+    var list = $('list');
+    list.textContent = '';
+    var filtered = state.filtered;
+    var moreBtn = $('moreBtn');
 
     $('resultCount').textContent = filtered.length
       ? ('총 ' + filtered.length + '편의 기록' + (state.year !== 'ALL' ? ' · ' + state.year + '년' : '') + (state.q ? ' · “‘' + state.q + '” 검색 결과' : '') + (state.show !== 'ALL' ? ' · ' + state.show : ''))
@@ -445,11 +471,13 @@
 
     if (!filtered.length){
       $('empty').hidden = false;
+      moreBtn.hidden = true;
       return;
     }
     $('empty').hidden = true;
 
-    filtered.forEach(function(r){
+    var shown = filtered.slice(0, state.limit || PAGE_SIZE);
+    shown.forEach(function(r){
       var card = makeEl('article', 'card' + (state.open.has(r.id) ? ' open' : ''));
       card.id = 'card-' + r.id;
 
@@ -474,6 +502,13 @@
       if (state.open.has(r.id)) card.appendChild(buildThread(r));
       list.appendChild(card);
     });
+
+    if (filtered.length > shown.length){
+      moreBtn.hidden = false;
+      moreBtn.textContent = '더 보기 · ' + (filtered.length - shown.length) + '편 더 (지금 ' + shown.length + ' / ' + filtered.length + '편)';
+    } else {
+      moreBtn.hidden = true;
+    }
   }
 
   function setHash(id){
@@ -488,10 +523,14 @@
     search.addEventListener('input', function(){
       clearBtn.classList.toggle('show', search.value.length > 0);
       clearTimeout(timer);
-      timer = setTimeout(function(){ state.q = search.value.trim(); render(); }, 110);
+      timer = setTimeout(function(){ state.q = search.value.trim(); applyFilters(); }, 110);
     });
     clearBtn.addEventListener('click', function(){
-      search.value = ''; state.q = ''; clearBtn.classList.remove('show'); search.focus(); render();
+      search.value = ''; state.q = ''; clearBtn.classList.remove('show'); search.focus(); applyFilters();
+    });
+    $('moreBtn').addEventListener('click', function(){
+      state.limit = (state.limit || PAGE_SIZE) + PAGE_SIZE;
+      render();
     });
     $('chips').addEventListener('click', function(ev){
       var chip = ev.target.closest('.chip');
@@ -500,16 +539,18 @@
       Array.prototype.forEach.call(document.querySelectorAll('#chips .chip'), function(c){
         c.classList.toggle('active', c === chip);
       });
-      render();
+      applyFilters();
     });
     $('yearChips').addEventListener('click', function(ev){
       var chip = ev.target.closest('.chip');
       if (!chip) return;
       state.year = chip.dataset.year;
+      state.show = 'ALL';
       Array.prototype.forEach.call(document.querySelectorAll('#yearChips .chip'), function(c){
         c.classList.toggle('active', c === chip);
       });
-      render();
+      buildChips();
+      applyFilters();
     });
     $('list').addEventListener('click', function(ev){
       var h = ev.target.closest('.card-head');
@@ -550,7 +591,7 @@
       buildChips();
       openFromHash();
       bind();
-      render();
+      applyFilters();
       if (location.hash) {
         var t = document.getElementById(location.hash.slice(1));
         if (t) setTimeout(function(){ t.scrollIntoView({ behavior:'smooth', block:'start' }); }, 60);
