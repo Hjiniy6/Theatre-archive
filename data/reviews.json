@@ -2,9 +2,9 @@
   "meta": {
     "source": "X @near_n_dear_",
     "owner": "히디니",
-    "generated_at": "2026-12-30T17:25:44Z",
+    "generated_at": "2026-12-30T17:28:47Z",
     "review_count": 979,
-    "reply_count": 3651,
+    "reply_count": 3653,
     "date_range": [
       "2016-01-24",
       "2026-12-30"
@@ -29062,7 +29062,20 @@
       "root_url": "https://x.com/near_n_dear_/status/952791935885787136",
       "root_text": "180115 안녕 나의 소울메이트",
       "root_time": "2018-01-15T06:37:54Z",
-      "replies": []
+      "replies": [
+        {
+          "id": "952823476452077568",
+          "time": "2018-01-15T08:43:14.000Z",
+          "url": "https://x.com/near_n_dear_/status/952823476452077568",
+          "text": "흑흑흑흑흑흑흑"
+        },
+        {
+          "id": "952824066099986432",
+          "time": "2018-01-15T08:45:34.000Z",
+          "url": "https://x.com/near_n_dear_/status/952824066099986432",
+          "text": "아... 좋다...... ㅠㅠㅠㅠㅠㅠㅠㅠㅠㅠㅠ"
+        }
+      ]
     },
     {
       "id": "951829156077060098",
