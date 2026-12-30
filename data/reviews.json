@@ -2,9 +2,9 @@
   "meta": {
     "source": "X @near_n_dear_",
     "owner": "히디니",
-    "generated_at": "2026-12-30T18:32:26Z",
+    "generated_at": "2026-12-30T18:32:58Z",
     "review_count": 979,
-    "reply_count": 3994,
+    "reply_count": 3995,
     "date_range": [
       "2016-01-24",
       "2026-12-30"
@@ -39683,7 +39683,14 @@
       "root_url": "https://x.com/near_n_dear_/status/736134794463961089",
       "root_text": "160527 킬미나우\n이석준 오종혁 이지현 이진희 문성일 \n킬미 자첫!!",
       "root_time": "2016-05-27T09:59:46Z",
-      "replies": []
+      "replies": [
+        {
+          "id": "736194288883638272",
+          "time": "2016-05-27T13:56:10.000Z",
+          "url": "https://x.com/near_n_dear_/status/736194288883638272",
+          "text": "아.... 표놓고 표 잡아야지 ㅎ"
+        }
+      ]
     },
     {
       "id": "733890106008829952",
